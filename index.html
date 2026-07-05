@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScamShield — check before you click</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="logo"><span class="logo-mark">🛡</span>Scam<span class="logo-accent">Shield</span></div>
+      <span class="tag-beta">heuristic demo</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Not sure if it's a scam? Check before you click, call back, or pay.</h1>
+      <p class="hero-sub">Paste a message, link, phone number, or QR code. ScamShield scores it green, yellow, or red and explains exactly why.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="message">Message</button>
+      <button class="tab" data-tab="link">Link</button>
+      <button class="tab" data-tab="phone">Phone number</button>
+      <button class="tab" data-tab="qr">QR code</button>
+    </div>
+
+    <div class="panel" id="panel-message">
+      <label class="field-label">Paste the email, SMS, or WhatsApp message</label>
+      <textarea id="inputMessage" rows="6" placeholder="Dear customer, your account has been suspended. Click here immediately to verify: http://secure-bank-verify.tk"></textarea>
+      <button class="btn btn-primary" id="checkMessage">Analyze message</button>
+      <div class="result" id="result-message"></div>
+    </div>
+
+    <div class="panel" id="panel-link" hidden>
+      <label class="field-label">Paste the website link</label>
+      <input type="text" id="inputLink" placeholder="http://paypal-secure-login.tk/verify">
+      <button class="btn btn-primary" id="checkLink">Analyze link</button>
+      <div class="result" id="result-link"></div>
+    </div>
+
+    <div class="panel" id="panel-phone" hidden>
+      <label class="field-label">Enter the phone number that contacted you</label>
+      <input type="text" id="inputPhone" placeholder="+357 99 123456">
+      <button class="btn btn-primary" id="checkPhone">Analyze number</button>
+      <div class="result" id="result-phone"></div>
+    </div>
+
+    <div class="panel" id="panel-qr" hidden>
+      <label class="field-label">Upload a photo of the QR code</label>
+      <input type="file" id="inputQr" accept="image/*">
+      <canvas id="qrCanvas" hidden></canvas>
+      <button class="btn btn-primary" id="checkQr">Analyze QR code</button>
+      <div class="result" id="result-qr"></div>
+    </div>
+
+    <section class="reports-section">
+      <h2>Community reports</h2>
+      <p class="reports-sub">Numbers and links other users have flagged as scams. Anyone can add one below — this is what makes ScamShield smarter over time.</p>
+      <div class="report-form">
+        <input type="text" id="reportInput" placeholder="Phone number or link to flag as a scam">
+        <button class="btn btn-secondary" id="submitReport">Flag as scam</button>
+      </div>
+      <div class="report-list" id="reportList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      ScamShield uses pattern-based heuristics and community reports, not a verified scam database. Treat a red or yellow score as a strong warning sign, not proof — and treat a green score as "no red flags found," not a guarantee. When in doubt, contact the company or bank directly using a number you already trust, not one from the message.
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
